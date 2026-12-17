@@ -1,0 +1,4 @@
+## 开发环境覆盖项（基础配置见 application.yml；完整 Nacos 模板见 resources/rabyte/alpha-open-api-service-v2-dev.yml）
+#paipai:
+#  open-api:
+#    base-url: https://api-test.rabyte.cn/alpha

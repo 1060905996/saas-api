@@ -1,0 +1,92 @@
+# SaaS MCP 分组。与机构版配置分开，启动时由 bootstrap.yml 引入。
+# 只声明 saas 分组，不覆盖 mcp.default-group 或其他分组。
+# 未单独配置的密钥若要同时访问 inst 与 saas，把主配置的 default-group 设为 inst,saas。
+mcp:
+  groups:
+    saas:
+      path: /mcp/saas
+      server-name: rabyte-paipai-saas
+      version: 1.0.0
+      instructions: |
+        SaaS 用户 Alpha派 OpenPai MCP。请在 HTTP 请求头中携带 app-agent。
+        模型生成内容需完整呈现，禁止截断或二次总结。
+        列表返回的公告、研报、点评、纪要 ID 有时效，必须用当次列表结果，不要复用旧 ID。
+        检索、概览、总结、问答默认走 a2a-task-send；只有用户明确要求下载某一篇或某几篇会议纪要、机构研报、券商点评原文时，才调用对应下载或详情工具。
+        公告和研报正文默认用 markdown 解析结果。PDF 仅在用户明确要原始版式时下载。
+        会议纪要每次只能查一个市场：A、HK 或 US。
+        研报 reportScope 必填：domestic、foreign 或 independent。
+        关注、取关、建分组、订阅、开关技能属于写操作，调用前必须已得到用户对具体对象的明确同意。
+        删除自选分组和删除预约必须传 confirm=yes，且只删除用户点名的记录。
+        研值账户和流水只读，不能查他人，也不能充值或改余额。汇总流水要按页拉全后再加总。
+        typeDesc 含过期、失效、作废的 EXPENSE 流水应单独列为失效，不要算进消费。
+        PaiPai 问答用 qa。深度研究用 Agent 工具，不要用 qa 代替。
+      tools:
+        - hello
+        - qa
+        - recall-knowledge
+        - stock-report
+        - search-image-chart
+        - sw-industry-list
+        - da-query
+        - agent-performance-comment
+        - stock-one-page
+        - stock-survey-outline
+        - theme-stock-pick
+        - stock-investment-logic
+        - comparable-companies
+        - view-challenge
+        - industry-one-pager
+        - stock-fund-select
+        - theme-fund-select
+        - research-chart-draw
+        - watchlist
+        - watchlist-list
+        - watchlist-exist
+        - watchlist-num
+        - watchlist-group-list
+        - watchlist-group-add
+        - watchlist-follow
+        - watchlist-unfollow
+        - watchlist-group-delete
+        - saas-announcement-list
+        - saas-announcement-parsing-download
+        - saas-announcement-pdf-download
+        - saas-research-report-list
+        - saas-research-report-detail
+        - saas-research-report-pdf-download
+        - saas-research-report-parsing-download
+        - saas-brokerage-commentary-list
+        - saas-brokerage-commentary-detail
+        - saas-brokerage-commentary-event-list
+        - saas-bluebook-batch-list
+        - saas-bluebook-topic-list
+        - saas-bluebook-topic-detail
+        - saas-meeting-minutes-list
+        - saas-meeting-minutes-detail
+        - hot-stock-board-list
+        - social-account-list
+        - saas-social-account-search
+        - social-account-detail
+        - social-subscribe-list
+        - social-subscribe
+        - social-unsubscribe
+        - saas-social-article-list
+        - saas-social-article-detail
+        - recording-submit-url
+        - recording-submit-file
+        - recording-query
+        - recording-newest
+        - recording-detail
+        - recording-download
+        - meeting-booking-list
+        - meeting-booking-generated-list
+        - meeting-booking-summary-detail
+        - meeting-booking-delete
+        - saas-points-account
+        - saas-points-flows
+        - a2a-skill-list
+        - a2a-skill-enable
+        - a2a-task-send
+        - a2a-task-get
+        - a2a-download-info
+        - a2a-download

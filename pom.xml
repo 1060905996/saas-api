@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.1.0</version>
+        <relativePath/>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <properties>
+        <!-- 本模块版本 -->
+        <revision>1.0.0-SNAPSHOT</revision>
+        <java.version>21</java.version>
+        <spring-ai.version>2.0.0</spring-ai.version>
+        <spring-cloud.version>2025.1.2</spring-cloud.version>
+        <spring-cloud-alibaba.version>2025.1.0.0</spring-cloud-alibaba.version>
+        <!-- 与现有集群一致：1.x 客户端仅走 8848 HTTP，不使用 9848 gRPC -->
+        <nacos.client.version>1.4.4</nacos.client.version>
+
+    </properties>
+    <artifactId>alpha-open-api-v2</artifactId>
+    <name>alpha-open-api-v2</name>
+    <version>${revision}</version>
+    <description>jdk21</description>
+    <modules>
+        <module>alpha-open-api-service-v2</module>
+    </modules>
+    <packaging>pom</packaging>
+
+</project>

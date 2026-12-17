@@ -1,0 +1,162 @@
+spring:
+  main:
+    web-application-type: reactive
+  webflux:
+    base-path: /alpha
+  ai:
+    mcp:
+      server:
+        enabled: true
+        protocol: STATELESS
+        type: ASYNC
+        request-timeout: 900s
+        annotation-scanner:
+          enabled: true
+        capabilities:
+          resource: false
+          prompt: false
+          completion: false
+  cloud:
+    loadbalancer:
+      cache:
+        ttl: 5s
+
+# MCP 分组：路径 → 工具白名单（Nacos 可覆盖）
+# saas 分组见同目录 alpha-open-api-service-v2-saas-dev.yml，不在本文件声明。
+mcp:
+  request-timeout: 900s
+  default-group: inst
+  groups:
+    gic:
+      path: /mcp/gic
+      server-name: rabyte-paipai-gic
+      version: 1.0.0
+      instructions: |
+        GIC 客户 MCP 服务。
+        请在 HTTP 请求头中携带 app-agent。
+        recall 的 type 仅支持：roadShow、roadShow_ir、report、third_report、ann、comment、vps、social_media、edb。
+      tools:
+        - hello
+        - recall-knowledge-gic
+    inst:
+      path: /mcp/inst
+      server-name: rabyte-paipai-inst
+      version: 1.0.0
+      instructions: |
+        机构用户 MCP 服务，提供完整投研 Agent 能力。
+        请在 HTTP 请求头中携带 app-agent。
+        模型生成内容需完整呈现，禁止截断或二次总结。
+        检索、概览、总结、问答默认走 a2a-inst-task-send；产物下载走 a2a-inst-download-file。
+        查技能目录请用 a2a-inst-skill-list（scopes 填 public 或 public,user）；勿手写 Open API。直连 list-inst 时 scopes 必须是 JSON 数组如 ["public"]，不能是字符串 "public"。
+      tools:
+        - hello
+        - qa-text
+        - recall-knowledge
+        - stock-report
+        - search-image-chart
+        - agent-performance-comment
+        - stock-one-page
+        - stock-survey-outline
+        - theme-stock-pick
+        - stock-investment-logic
+        - comparable-companies
+        - view-challenge
+        - industry-one-pager
+        - stock-fund-select
+        - theme-fund-select
+        - research-chart-draw
+        - sw-industry-list
+        - da-query-inst
+        - doc-search-inst
+        - announcement-list
+        - announcement-segment-list
+        - announcement-parsing-download
+        - announcement-pdf-download
+        - research-report-list
+        - research-report-detail
+        - research-report-pdf-download
+        - research-report-parsing-download
+        - brokerage-commentary-list
+        - brokerage-commentary-detail
+        - brokerage-commentary-event-list
+        - bluebook-batch-list
+        - bluebook-topic-list
+        - bluebook-topic-detail
+        - points-log-list
+        - social-account-search
+        - social-article-list
+        - social-article-detail
+        - meeting-minutes-list
+        - meeting-minutes-detail
+        - research-calendar-list
+        - research-calendar-detail
+        - inst-hot-stock-board-list
+        - industry-chain-theme-search
+        - industry-chain-theme-detail
+        - industry-chain-theme-quote
+        - industry-chain-theme-constituents
+        - industry-chain-stock-themes
+        - write-report-submit
+        - write-report-status
+        - slides-ppt-submit
+        - slides-ppt-status
+        - slides-ppt-generate
+
+
+server:
+  port: 11080
+  netty:
+    connection-timeout: 10s
+    idle-timeout: 60s
+
+paipai:
+  open-api:
+    base-url: https://api-test.rabyte.cn/alpha
+    connect-timeout-seconds: 60
+    read-timeout-seconds: 900
+    agent-poll-interval-seconds: 15
+    agent-poll-timeout-seconds: 900
+    slides-poll-interval-seconds: 10
+    slides-poll-timeout-seconds: 3600
+    http-pool:
+      max-connections: 500
+      pending-acquire-max-count: 2000
+      max-idle-time-seconds: 30
+      max-life-time-seconds: 300
+      evict-in-background-seconds: 30
+  server:
+    netty:
+      worker-count: 0
+      io-select-count: 0
+      connection-timeout-seconds: 10
+      idle-timeout-seconds: 60
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+      base-path: /actuator
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+      group:
+        liveness:
+          include: livenessState
+        readiness:
+          include: readinessState
+  health:
+    livenessstate:
+      enabled: true
+    readinessstate:
+      enabled: true
+
+logging:
+  level:
+    cn.rabyte.alpha.open.api.service.v2: DEBUG
+    cn.rabyte.alpha.commons.v2: DEBUG
+    io.modelcontextprotocol: WARN
+    org.springframework.ai: WARN
+    reactor.netty: WARN
